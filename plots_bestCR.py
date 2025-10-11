@@ -53,7 +53,17 @@ def aaf_cr_ub(b,g):
         return (1.5+b*(1-g))/denom
     
     else:
-        return 1.75
+        return 1.75/denom
+
+def har_cr_ub(b,g):
+    denom = 1+b*(1-g)
+    if g<= 0.5:
+        return (1.691-1.691*b*g+b)/denom
+    elif g <= 2/3:
+        return (1.691-0.691*b*g+b/2)/denom
+    else:
+        return max((1.691+b*(1-g)/6)/denom, (1.636+b*(1-g)/6)/denom)
+
 
 def plot_small(gs, fn, filename = ""):
     lines = ["-","--","-.",":", (0, (5, 5))]
@@ -114,8 +124,11 @@ def plot_aaf(gs, filename=""):
 
     plt.clf()
 
-def multiplot(data, filename = ""):
-    fig, axs = plt.subplots(2, 3, figsize=(10, 5))
+def multiplot(data, filename = "", quad = False):
+    if quad:
+        fig, axs = plt.subplots(2, 4, figsize=(10, 5))
+    else:
+        fig, axs = plt.subplots(2, 3, figsize=(10, 5))
     lines = ["--","-.",":", (0, (1, 1, 3, 1)), (0, (2,2))]
     colors = ['blue','orange','green','red','purple']
     lw = 1
@@ -165,9 +178,30 @@ def multiplot(data, filename = ""):
         axs[0][2].set_xlabel("\u03B2", fontsize=label_fs)
         axs[0][2].set_ylabel("Competitive Ratio", fontsize=label_fs)
 
+    if quad: #har 
+        line_cycles = cycle(lines)
+        colors_cycle = cycle(colors)
+        for g in [0.1, 0.2, 0.3, 0.4, 0.5]:
+            bs = np.linspace(1, 1/g, 250)
+            lb = []
+            ub = []
+            for b in bs:
+                lb.append(aaf_cr_lb(b,g))
+                ub.append(har_cr_ub(b,g))
+            c = next(colors_cycle)
+            axs[0][3].plot(bs, lb, label=f"LB: G = {g}", linestyle = next(line_cycles), color = c, linewidth = lw)
+            axs[0][3].plot(bs, ub, label=f"UB: G = {g}", linestyle = "-", color = c, linewidth = lw)
+            axs[0][3].legend(fontsize=legend_fs)
+            axs[0][3].set_xlabel("\u03B2", fontsize=label_fs)
+            axs[0][3].set_ylabel("Competitive Ratio", fontsize=label_fs)
+
 
     axs[0][0].sharey(axs[0][1])
     axs[0][1].sharey(axs[0][2])
+    if quad: 
+        axs[0][2].sharey(axs[0][3])
+        plt.setp(axs[0][3].get_yticklabels(), visible=False)
+
     plt.setp(axs[0][1].get_yticklabels(), visible=False)
     plt.setp(axs[0][2].get_yticklabels(), visible=False)
 
@@ -175,7 +209,7 @@ def multiplot(data, filename = ""):
         
     line_cycles = cycle(lines)
     colors_cycle = cycle(colors)
-    for g in [0.55, 0.6, 0.65]:
+    for g in [0.6, 0.7, 0.8]:
         bs = np.linspace(1, 1/g, 250)
         res = []
         for b in bs:
@@ -187,7 +221,7 @@ def multiplot(data, filename = ""):
 
     line_cycles = cycle(lines)
     colors_cycle = cycle(colors)
-    for g in [0.55, 0.6, 0.65]:
+    for g in [0.6, 0.7, 0.8]:
         bs = np.linspace(1, 1/g, 250)
         res = []
         for b in bs:
@@ -199,7 +233,7 @@ def multiplot(data, filename = ""):
 
     line_cycles = cycle(lines)
     colors_cycle = cycle(colors)
-    for g in [0.55, 0.6, 0.65]:
+    for g in [0.6, 0.7, 0.8]:
         bs = np.linspace(1, 1/g, 250)
         lb = []
         ub = []
@@ -213,14 +247,35 @@ def multiplot(data, filename = ""):
         axs[1][2].set_xlabel("\u03B2", fontsize=label_fs)
         axs[1][2].set_ylabel("Competitive Ratio", fontsize=label_fs)
 
+    if quad:
+        line_cycles = cycle(lines)
+        colors_cycle = cycle(colors)
+        for g in [0.6, 0.7, 0.8]:
+            bs = np.linspace(1, 1/g, 250)
+            lb = []
+            ub = []
+            for b in bs:
+                lb.append(aaf_cr_lb(b,g))
+                ub.append(har_cr_ub(b,g))
+            c = next(colors_cycle)
+            axs[1][3].plot(bs, lb, label=f"LB: G = {g}", linestyle = next(line_cycles), color = c, linewidth = lw)
+            axs[1][3].plot(bs, ub, label=f"UB: G = {g}", linestyle = "-", color = c, linewidth = lw)
+            axs[1][3].legend(fontsize=legend_fs)
+            axs[1][3].set_xlabel("\u03B2", fontsize=label_fs)
+            axs[1][3].set_ylabel("Competitive Ratio", fontsize=label_fs)
+
+
     axs[1][0].sharey(axs[1][1])
     axs[1][1].sharey(axs[1][2])
     plt.setp(axs[1][1].get_yticklabels(), visible=False)
     plt.setp(axs[1][2].get_yticklabels(), visible=False)
+    if quad:
+        axs[1][2].sharey(axs[1][3])
+        plt.setp(axs[1][3].get_yticklabels(), visible=False)
 
     plt.subplots_adjust(hspace= 0.28)
     plt.tight_layout(rect=[0, 0, 1, 1])
-    plt.savefig("./Plots/CompetitiveRatio/bestCR_gb<1/multiplot.png",dpi=300)
+    plt.savefig("./Plots/CompetitiveRatio/bestCR_gb<1/multiplot_quad2.png",dpi=300)
     plt.clf()
 
 
@@ -285,7 +340,7 @@ def plot_5(filename=""):
 # plot_aaf([0.1,0.2,0.3,0.4,0.5], "aaf_small_g")
 # plot_aaf([0.5, 0.6, 0.65], "aaf_large_g")
 
-multiplot("hi")
+multiplot(0, quad=True)
 
 # Fig 5
 # plot_5('bestCR_gb>1')

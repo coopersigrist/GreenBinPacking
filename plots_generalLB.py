@@ -10,8 +10,9 @@ import matplotlib.pyplot as plt
 # BG <= 1
 #
 def online_lb(r ,B, G):
-    pos = 1-r*G if (1-r*G) > 0 else 0
-    return (r+B*pos)/(1+B*(1-G))
+    r = 248/161
+    # pos = 1-r*G if (1-r*G) > 0 else 0
+    return r/(1+B*(1-G))
 
 def aaf_lb(B,G):
     if G <= 1/2:
@@ -111,45 +112,70 @@ def plot_gen_lb(maxBG, plot = True):
 
 
 def multiplot_LB(data):
-    _, axs = plt.subplots(1, 4, figsize=(10, 3))
-    legend_fontsize = "9"
+    _, axs = plt.subplots(1, 3, figsize=(10, 3))
+    legend_fontsize = "10"
+    aaf_lw = "1"
 
-    axs[0].plot(data[0][0][0], label =  "Online LB: G = 0.1", linestyle = (0,(1,1)), color = "tab:grey" )
-    axs[0].plot(data[0][0][1], label =  "Online LB: G = 0.2", linestyle = (0,(2,1)), color = "tab:red" )
-    axs[0].plot(data[0][0][2], label =  "Online LB: G = 0.3", linestyle = (0,(3,1)), color = "tab:blue" )
-    axs[0].plot(data[0][0][3], label =  "Online LB: G = 0.4", linestyle = (0,(4,1)), color = "tab:green" )
-    axs[0].plot(data[0][0][4], label =  "Online LB: G = 0.5", linestyle = (0,(5,1)), color = "tab:purple" )
-    axs[0].plot(data[0][1][0], label =  "AAF LB: G = 0.1", color = "tab:grey" )
-    axs[0].plot(data[0][1][1], label =  "AAF LB: G = 0.2", color = "tab:red" )
-    axs[0].plot(data[0][1][2], label =  "AAF LB: G = 0.3", color = "tab:blue" )
-    axs[0].plot(data[0][1][3], label =  "AAF LB: G = 0.4", color = "tab:green" )
-    axs[0].plot(data[0][1][4], label =  "AAF LB: G = 0.5", color = "tab:purple" )
+    bs = np.linspace(1,1/.1,1000)
+    axs[0].plot(bs, data[0][0][0], label =  "G = 0.1", linestyle = (0,(1,1)), color = "tab:grey" )
+    axs[0].plot(bs, data[0][1][0], color = "tab:grey", lw = aaf_lw  )
+    bs = np.linspace(1,1/.2,1000)
+    axs[0].plot(bs, data[0][0][1], label =  "G = 0.2", linestyle = (0,(2,1)), color = "tab:red" )
+    axs[0].plot(bs, data[0][1][1], color = "tab:red", lw = aaf_lw  )
+    bs = np.linspace(1,1/.3,1000)
+    axs[0].plot(bs, data[0][0][2], label =  "G = 0.3", linestyle = (0,(3,1)), color = "tab:blue" )
+    axs[0].plot(bs, data[0][1][2], color = "tab:blue", lw = aaf_lw  )
+    bs = np.linspace(1,1/.4,1000)
+    axs[0].plot(bs, data[0][0][3], label =  "G = 0.4", linestyle = (0,(4,1)), color = "tab:green" )
+    axs[0].plot(bs, data[0][1][3], color = "tab:green", lw = aaf_lw  )
+    bs = np.linspace(1,1/.5,1000)
+    axs[0].plot(bs, data[0][0][4], label =  "G = 0.5", linestyle = (0,(5,1)), color = "tab:purple" )
+    axs[0].plot(bs, data[0][1][4], color = "tab:purple", lw = aaf_lw  )
+    # axs[0].plot(bs, data[0][1][0], label =  "AAF LB: G = 0.1", color = "tab:grey" )
+    # axs[0].plot(bs, data[0][1][1], label =  "AAF LB: G = 0.2", color = "tab:red" )
+    # axs[0].plot(bs, data[0][1][2], label =  "AAF LB: G = 0.3", color = "tab:blue" )
+    # axs[0].plot(bs, data[0][1][3], label =  "AAF LB: G = 0.4", color = "tab:green" )
+    # axs[0].plot(bs, data[0][1][4], label =  "AAF LB: G = 0.5", color = "tab:purple" )
+    # axs[0].plot(bs, data[0][1][0], color = "tab:grey" )
+    # axs[0].plot(bs, data[0][1][1], color = "tab:red" )
+    # axs[0].plot(bs, data[0][1][2], color = "tab:blue" )
+    # axs[0].plot(bs, data[0][1][3], color = "tab:green" )
+    # axs[0].plot(bs, data[0][1][4], color = "tab:purple" )
     axs[0].set_ylabel("Competitive Ratio", fontsize="12")
-    axs[0].set_xlabel("\u03B2G",fontsize="12")
-    axs[0].set_yticks((1.0,1.1, 1.2, 1.3, 1.4))
+    axs[0].set_xlabel("\u03B2",fontsize="12")
+    axs[0].set_yticks((1.0,1.1, 1.2, 1.3))
     axs[0].legend(fontsize = legend_fontsize)
 
-    axs[1].plot(data[1][0][0], label =  "Online LB: G = 0.1", linestyle = (0,(1,1)), color = "tab:grey" )
-    axs[1].plot(data[1][0][1], label =  "Online LB: G = 0.2", linestyle = (0,(2,1)), color = "tab:red" )
-    axs[1].plot(data[1][0][2], label =  "Online LB: G = 0.3", linestyle = (0,(3,1)), color = "tab:blue" )
-    axs[1].plot(data[1][1][0], label =  "AAF LB: G = 0.1", color = "tab:grey" )
-    axs[1].plot(data[1][1][1], label =  "AAF LB: G = 0.2", color = "tab:red" )
-    axs[1].plot(data[1][1][2], label =  "AAF LB: G = 0.3", color = "tab:blue" )
-    axs[1].set_xlabel("\u03B2G", fontsize="12")
+    bs = np.linspace(1,1/.6,1000)
+    axs[1].plot(bs, data[1][0][0], label =  "G = 0.6", linestyle = (0,(1,1)), color = "tab:grey" )
+    axs[1].plot(bs, data[1][1][0], color = "tab:grey" , lw = aaf_lw )
+
+    bs = np.linspace(1,1/.7,1000)
+    axs[1].plot(bs, data[1][0][1], label =  "G = 0.7", linestyle = (0,(2,1)), color = "tab:red" )
+    axs[1].plot(bs, data[1][1][1], color = "tab:red" , lw = aaf_lw )
+    
+    bs = np.linspace(1,1/.8,1000)
+    axs[1].plot(bs, data[1][0][2], label =  "G = 0.8", linestyle = (0,(3,1)), color = "tab:blue" )
+    axs[1].plot(bs, data[1][1][2], color = "tab:blue" , lw = aaf_lw )
+    # axs[1].plot(bs, data[1][1][0], label =  "AAF LB: G = 0.1", color = "tab:grey" )
+    # axs[1].plot(bs, data[1][1][1], label =  "AAF LB: G = 0.2", color = "tab:red" )
+    # axs[1].plot(bs, data[1][1][2], label =  "AAF LB: G = 0.3", color = "tab:blue" )
+    axs[1].set_xlabel("\u03B2", fontsize="12")
     axs[1].set_yticks((1.0,1.1, 1.2, 1.3, 1.4))
     axs[1].legend(fontsize = legend_fontsize)
 
-    axs[2].plot(data[2][0], label =  "Online LB", linestyle = (0,(1,1)), color = "tab:grey")
-    axs[2].plot(data[2][1], label =  "TAAF LB", color = "tab:red")
+    # axs[2].plot(data[2][0], label =  "Online LB", linestyle = (0,(1,1)), color = "tab:grey")
+    # axs[2].plot(data[2][1], label =  "TAAF LB", color = "tab:red")
+    # axs[2].set_xlabel("\u03B2G", fontsize="12")
+    # axs[2].set_yticks((1.0, 1.25, 1.5, 1.75))
+    # axs[2].legend(fontsize = legend_fontsize)
+
+    bs = np.linspace(1,100,500)
+    axs[2].plot(bs, data[3][0], label =  "Online", linestyle = (0,(1,1)), color = "tab:grey")
+    axs[2].plot(bs, data[3][1], label =  r"AlmostAnyFit$_\tau$", color = "tab:red",  lw = aaf_lw )
     axs[2].set_xlabel("\u03B2G", fontsize="12")
     axs[2].set_yticks((1.0, 1.25, 1.5, 1.75))
     axs[2].legend(fontsize = legend_fontsize)
-
-    axs[3].plot(data[3][0], label =  "Online LB", linestyle = (0,(1,1)), color = "tab:grey")
-    axs[3].plot(data[3][1], label =  "TAAF LB", color = "tab:red")
-    axs[3].set_xlabel("\u03B2G", fontsize="12")
-    axs[3].set_yticks((1.0, 1.25, 1.5, 1.75))
-    axs[3].legend(fontsize = legend_fontsize)
     
     plt.tight_layout(rect=[0, 0.01, 1, 0.9])
     plt.savefig(f"./Plots/Simulation/multiplot_generalLB.png", dpi=300)
