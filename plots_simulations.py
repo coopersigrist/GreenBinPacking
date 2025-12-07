@@ -213,7 +213,7 @@ def empirical_tau(b,g, tMax, nT, nS, filename="", plot=True, source="Unif"):
 # taaf_t, thresholf for TBF and TFF. {0,1,2} indicates 0, tauhat, (1/b, 1/2b). Tauhat requires tauHat2.pickle
 # if filename != "", then save image to that location without preview 
 # NOTE - if G+tau > 1, tau will be capped at 1-G
-def empirical_large(g, bMax = 10, nB=30, nS=3000, source = "Unif", 
+def empirical_large(g, bMax = 10, nB=30, nS=3000, source = "Unif", data="",
                     sorted = False, smartOpt=False, smallItems =False,
                     tnf_t = 1, ghar_t = 1, twf_t = 1, taaf_t = 1, 
                     plot = True,
@@ -229,6 +229,8 @@ def empirical_large(g, bMax = 10, nB=30, nS=3000, source = "Unif",
     elif source == "Weibull":
         skip = random.randint(0,10000)
         simulatedData = read_from_file("./Data/weibull.txt", nS, skip)
+    else:
+        simulatedData = data
     
     tauHatData = read_tauHat_pickle("2")
 
@@ -388,7 +390,8 @@ def multiplot_compareThreshold(data, bs, filename, share_Y=False):
     fig.legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, 1), ncol=5, fontsize="10")
 
     plt.tight_layout(rect=[0, 0.01, 1, 0.9])
-    plt.savefig(f"./Plots/Simulation/compare_threshold/{filename}", dpi=300)
+    #plt.savefig(f"./Plots/Simulation/compare_threshold/{filename}", dpi=300)
+    plt.savefig(f"./Plots/Supplement/{filename}", dpi=300)
     plt.clf()
 
 def multiplot_largeBG(data, bs, filename, share_Y = False):

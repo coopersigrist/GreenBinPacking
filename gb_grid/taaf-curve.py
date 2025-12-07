@@ -7,7 +7,7 @@ import matplotlib.patches as mpatches
 
 
 def f1(g,b):
-    return 2/(1+b*(1-g))
+    return (14*g*b+1)/(8*b*g+4)
 
 def f2(g,b):
     return (6*g+1)/4
@@ -36,8 +36,10 @@ for g in gs:
                     bResults.append(1)
                 else: 
                     bResults.append(2)
+            elif 1/(2*b) < 1-g:
+                bResults.append(np.argmin([f1(g,b),10, f3(g,b)])+2)
             else:
-                bResults.append(np.argmax([f1(g,b),f2(g,b),f3(g,b)])+3)
+                bResults.append(np.argmax([f2(g,b),f3(g,b)])+3)
 
         else:
             bResults.append(0)
@@ -52,8 +54,8 @@ ys = np.linspace(0.01, .99, 990, True)
 xs = np.linspace(1, 9.9, 900, True)
 
 
-cmap = plt.cm.get_cmap('viridis', 6)
-bounds = np.arange(-0.5, 6, 1)
+cmap = plt.cm.get_cmap('viridis', 5)
+bounds = np.arange(-0.5, 5, 1)
 norm = BoundaryNorm(bounds, cmap.N)
 # curveX = np.linspace(3.5,9.9,100)
 # curveY = 3.42/curveX
@@ -69,12 +71,12 @@ ax.set_xticklabels(["1", "3", "5", "7", "9"])
 ax.set_ylabel("G")
 
 legend_handles = []
-n_functions = 6
+n_functions = 5
 for i in range(n_functions):
     # Get the color corresponding to the current ID (i) from the colormap
     color = cmap(norm(i))
     # Create a colored patch (a square) for this function
-    patch = mpatches.Patch(color=color, label=[r"NA: $\beta G \leq 1$",r"$\frac{\beta G}{\beta G + 1}$",r"$\frac{14\beta G +1}{8\beta G + 4}$",r"$\frac{2}{1+ \beta (1-G)}$",r"$\frac{6G+1}{4}$",r'$1+\frac{(2G-1)(1+\beta(1-G))}{2}$'][i])
+    patch = mpatches.Patch(color=color, label=[r"NA: $\beta G \leq 1$",r"$\frac{\beta G}{\beta G + 1}$",r"$\frac{14\beta G +1}{8\beta G + 4}$",r"$\frac{6G+1}{4}$",r'$1+\frac{(2G-1)(1+\beta(1-G))}{2}$'][i])
     legend_handles.append(patch)
 
 # 2. Display the legend using the created handles and the function names as labels

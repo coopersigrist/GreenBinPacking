@@ -46,10 +46,10 @@ ax = fig.add_subplot()
 ys = np.linspace(0.01, .99, 990, True)
 xs = np.linspace(1, 9.9, 900, True)
 
-# curveX = np.linspace(3.5,9.9,100)
-# curveY = 3.42/curveX
+curveY = np.linspace(0.01,0.95,100)
+curveX = 1/(2*(1-curveY))
 pc = ax.pcolormesh(xs, ys, results)
-# ax.plot(curveX, curveY, color = "red")
+ax.plot(curveX, curveY, color = "red")
 ax.set_xlabel("B")
 ax.set_ylabel("G")
 fig.colorbar(pc)

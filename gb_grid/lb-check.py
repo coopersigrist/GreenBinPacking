@@ -29,6 +29,9 @@ def f2(g,b):
 def f3(g,b):
     return (1+2*g+3*b*g-2*b*g*g-b)/2
 
+def f4(g,b):
+    return 2/(1+b*(1-g))
+
 
 # For Each G in [0.01, ... 0.99], B = 1.02...10
 #   Find the lowest point of LB in range t in [1/gB^2, 1/B]
@@ -137,7 +140,7 @@ def smooth():
     fig.colorbar(pc)
     plt.show()
 
-smooth()
+category()
 
             
 

@@ -192,7 +192,7 @@ def shared_colorbar():
     # Define the common color limits (vmin/vmax) and colormap
     vmin = 1.0  # Common minimum value
     vmax = 2  # Common maximum value
-    cmap = 'viridis'
+    cmap = 'coolwarm'
 
     # --- 3. Plot pcolormesh and Link Colorbar ---
     # Plot the first pcolormesh and store the mappable object (pm1)
@@ -212,7 +212,7 @@ def shared_colorbar():
 
     # --- 5. Final Touches ---
     # Add titles to the subplots
-    titles = [r'$NextFit_{\tau^*}$', r'$WorstFit_{\tau^*}$', r'$AlmostAnyFit_{\tau^*}$', r'$GHAR_{\tau^*}$']
+    titles = [r'$NextFit_{\tau^*}$', r'$WorstFit_{\tau^*}$', r'$AlmostAnyFit_{\tau^*}$', r'$Harmonic_{\tau^*}$']
     ax1.set_title(r'$NextFit_{\tau^*}$', fontsize=10)
     ax1.set_ylabel('G')
 
@@ -222,7 +222,7 @@ def shared_colorbar():
     ax3.set_xlabel(r'$\beta$')
     ax3.set_ylabel('G')
 
-    ax4.set_title(r'$GHAR_{\tau^*}$', fontsize=10)
+    ax4.set_title(r'$Harmonic_{\tau^*}$', fontsize=10)
     ax4.set_xlabel(r'$\beta$')
 
 
@@ -233,8 +233,8 @@ def shared_colorbar():
 
     # plt.suptitle('Best Comptetive Ratio Upper Bound', fontsize=14, y=1.00)
     plt.tight_layout(rect=[0, 0, 1, 0.98]) # Adjust layout for suptitle
-    #plt.show()
-    plt.savefig(f"./multiplot_allGB.png", dpi=300)
+    #. plt.show()
+    plt.savefig(f"../Plots/CompetitiveRatio/allGB/multiplot_allGB_coolwarm.png", dpi=300)
     plt.clf()
 
 
@@ -297,7 +297,7 @@ def split_colorbar():
 
     # --- 5. Final Touches ---
     # Add titles to the subplots
-    titles = [r'$NextFit_{\tau^*}$', r'$WorstFit_{\tau^*}$', r'$AlmostAnyFit_{\tau^*}$', r'$GHAR_{\tau^*}$']
+    titles = [r'$NextFit_{\tau^*}$', r'$WorstFit_{\tau^*}$', r'$AlmostAnyFit_{\tau^*}$', r'$Harmonic_{\tau^*}$']
     ax1.set_title(r'$NextFit_{\tau^*}$', fontsize=10)
     ax1.set_ylabel('G')
 
@@ -307,7 +307,7 @@ def split_colorbar():
     ax3.set_xlabel(r'$\beta$')
     ax3.set_ylabel('G')
 
-    ax4.set_title(r'$GHAR_{\tau^*}$', fontsize=10)
+    ax4.set_title(r'$Harmonic_{\tau^*}$', fontsize=10)
     ax4.set_xlabel(r'$\beta$')
 
     # plt.suptitle('Best Comptetive Ratio Upper Bound', fontsize=14, y=1.00)
@@ -315,6 +315,6 @@ def split_colorbar():
     plt.show()
 
 #split_colorbar()
-#shared_colorbar()
-print(har1(0.4,1))
-print(af_1(0.4,1))
+shared_colorbar()
+# print(har1(0.4,1))
+# print(af_1(0.4,1))
